@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Security Analyzer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-lock"></i>
+                <span>Password Security Analyzer</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-content">
+                <h1>Protect Your Passwords Before Hackers Do</h1>
+                <p>Test your password strength with real-world attack simulations and prevent unauthorized access to your accounts.</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" id="tryToolBtn">
+                        <i class="fas fa-shield-alt"></i> Try Free Tool
+                    </button>
+                    <button class="btn btn-secondary" id="learnMoreBtn">
+                        <i class="fas fa-info-circle"></i> Learn More
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Advanced Password Security Features</h2>
+                    <p>Our tool provides comprehensive analysis to keep your accounts secure</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3>Attack Comparison</h3>
+                        <p>See how your password holds up against different hacking methods</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h3>Breach Detection</h3>
+                        <p>Check if your password has been exposed in known data breaches</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-key"></i>
+                        </div>
+                        <h3>Password Generator</h3>
+                        <p>Create strong, unique passwords with our advanced generator</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3>Smart Suggestions</h3>
+                        <p>Get personalized recommendations to improve your password security</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="demo" id="demoSection">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Test Your Password Security</h2>
+                    <p>Enter your password below to analyze its strength and vulnerability</p>
+                </div>
+
+                <section class="input">
+                    <div class="input-group">
+                        <input type="password" id="passwordInput" placeholder="Enter your password to analyze" autocomplete="off">
+                        <button class="toggle-visibility" id="toggleVisibility">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <div class="card-grid">
+                    <div class="card">
+                        <h3 class="card-title">
+                            <i class="fas fa-shield-alt"></i>
+                            Password Strength
+                        </h3>
+                        
+                        <div class="strength-meter">
+                            <div class="strength-progress" id="strengthProgress"></div>
+                        </div>
+                        <div class="strength-labels">
+                            <span id="labelVeryWeak">Very Weak</span>
+                            <span id="labelWeak">Weak</span>
+                            <span id="labelModerate">Moderate</span>
+                            <span id="labelStrong">Strong</span>
+                            <span id="labelVeryStrong">Very Strong</span>
+                        </div>
+                        
+                        <div class="result-box" id="vulnerabilityResult">
+                            <i class="fas fa-info-circle"></i> Start typing to see analysis...
+                        </div>
+                        
+                        <div class="warning-box" id="leakWarning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span>This password has been found in data breaches! Change immediately.</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="card-title">
+                            <i class="fas fa-chart-bar"></i>
+                            Attack Comparison
+                        </h3>
+                        
+                        <div class="chart-container">
+                            <canvas id="attackChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="card-title">
+                            <i class="fas fa-lightbulb"></i>
+                            Password Suggestions
+                        </h3>
+                        
+                        <div class="suggestions" id="suggestions">
+                            <p>Start typing to get personalized suggestions...</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="card-title">
+                            <i class="fas fa-key"></i>
+                            Generate Strong Password
+                        </h3>
+                        
+                        <div class="generator-container">
+                            <div class="password-display" id="generatedPassword">Click generate to create a password</div>
+                            <button class="btn btn-secondary" id="copyPassword">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        
+                        <div class="options-grid">
+                            <div class="slider-container">
+                                <label for="lengthSlider">Password Length: <span id="lengthValue">12</span></label>
+                                <input type="range" id="lengthSlider" min="8" max="24" value="12">
+                            </div>
+                            
+                            <div class="option-group">
+                                <input type="checkbox" id="uppercaseCheck" checked>
+                                <label for="uppercaseCheck">Uppercase (A-Z)</label>
+                            </div>
+                            
+                            <div class="option-group">
+                                <input type="checkbox" id="numbersCheck" checked>
+                                <label for="numbersCheck">Numbers (0-9)</label>
+                            </div>
+                            
+                            <div class="option-group">
+                                <input type="checkbox" id="symbolsCheck" checked>
+                                <label for="symbolsCheck">Symbols (!@#$)</label>
+                            </div>
+                        </div>
+                        
+                        <button class="btn" id="generatePassword">
+                            <i class="fas fa-sync-alt"></i> Generate Strong Password
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-it-works">
+            <div class="container">
+                <div class="section-title">
+                    <h2>How It Works</h2>
+                    <p>Our three-step process to analyze and improve your password security</p>
+                </div>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Enter Your Password</h3>
+                        <p>Type your password into our secure analyzer tool</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Simulated Attacks</h3>
+                        <p>We test against various hacking methods to assess vulnerability</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Get Insights</h3>
+                        <p>Receive detailed analysis and personalized improvement suggestions</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="benefits">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Why Use Our Password Analyzer?</h2>
+                    <p>Protect yourself from cyber threats with our advanced security tool</p>
+                </div>
+                <div class="benefits-grid">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="benefit-content">
+                            <h3>Prevent Data Breaches</h3>
+                            <p>Avoid using passwords that have been exposed in previous data breaches</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="benefit-content">
+                            <h3>Understand Hacker Methods</h3>
+                            <p>Learn how different attack methods work and how to defend against them</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="benefit-content">
+                            <h3>Create Unbreakable Passwords</h3>
+                            <p>Generate strong, unique passwords that resist cracking attempts</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <h2>Ready to Test Your Passwords?</h2>
+                <p>Try our free tool today and take control of your digital security</p>
+                <button class="btn btn-primary" id="finalCtaBtn">
+                    <i class="fas fa-shield-alt"></i> Analyze Your Passwords Now
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <i class="fas fa-lock"></i>
+                        <span>Password Security Analyzer</span>
+                    </div>
+                    <p class="footer-description">Advanced password analysis tool to protect your digital identity from cyber threats.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links-column">
+                    <h3 class="footer-heading">Features</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Password Analysis</a></li>
+                        <li><a href="#">Breach Detection</a></li>
+                        <li><a href="#">Password Generator</a></li>
+                        <li><a href="#">Security Reports</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-column">
+                    <h3 class="footer-heading">Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">API</a></li>
+                        <li><a href="#">GitHub</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-column">
+                    <h3 class="footer-heading">Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2023 Password Security Analyzer. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>      
+</body>
+</html>
